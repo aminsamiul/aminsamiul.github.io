@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGisLayerSimulator();
   initProjectSystem();
   initSkillSearch();
+  initCopyButtons();
   initContactForm();
 });
 
@@ -632,9 +633,26 @@ function initProjectSystem() {
     }
 
     if (modalTechStack) {
-      modalTechStack.innerHTML = data.tools.map((t) => `
-        <span class="tech-tag">${t}</span>
-      `).join('');
+      modalTechStack.innerHTML = data.tools.map((t) => {
+        if (t.startsWith('DOI:')) {
+          const doiId = t.replace(/^DOI:\s*/i, '').trim();
+          const doiUrl = `https://doi.org/${doiId}`;
+          return `
+            <button
+              type="button"
+              class="tech-tag copy-doi-btn"
+              data-copy-text="${doiUrl}"
+              data-copy-toast="DOI link copied to clipboard!"
+              title="Click to copy DOI link"
+              aria-label="Copy DOI link ${doiUrl}"
+            >
+              <svg class="copy-doi-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span class="copy-doi-label">${t}</span>
+            </button>
+          `;
+        }
+        return `<span class="tech-tag">${t}</span>`;
+      }).join('');
     }
 
     modalOverlay.classList.add('is-open');
@@ -702,30 +720,86 @@ function initSkillSearch() {
    Clipboard & Animated Toast Notifications
    ========================================================================== */
 
-window.copyContact = function(text, successMsg) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => {
-      showToast(successMsg || 'Copied to clipboard!');
-    }).catch(() => fallbackCopy(text, successMsg));
-  } else {
-    fallbackCopy(text, successMsg);
+function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
   }
+  return fallbackCopyText(text);
+}
+
+function fallbackCopyText(text) {
+  return new Promise((resolve, reject) => {
+    const tempInput = document.createElement('textarea');
+    tempInput.value = text;
+    tempInput.setAttribute('readonly', '');
+    tempInput.style.position = 'fixed';
+    tempInput.style.top = '-9999px';
+    tempInput.style.opacity = '0';
+    document.body.appendChild(tempInput);
+    tempInput.focus();
+    tempInput.select();
+    try {
+      const ok = document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      if (ok) resolve();
+      else reject(new Error('execCommand copy failed'));
+    } catch (err) {
+      document.body.removeChild(tempInput);
+      reject(err);
+    }
+  });
+}
+
+window.copyContact = function(text, successMsg) {
+  copyToClipboard(text)
+    .then(() => showToast(successMsg || 'Copied to clipboard!'))
+    .catch(() => showToast('Failed to copy to clipboard'));
 };
 
-function fallbackCopy(text, successMsg) {
-  const tempInput = document.createElement('textarea');
-  tempInput.value = text;
-  tempInput.style.position = 'fixed';
-  tempInput.style.opacity = '0';
-  document.body.appendChild(tempInput);
-  tempInput.select();
-  try {
-    document.execCommand('copy');
-    showToast(successMsg || 'Copied to clipboard!');
-  } catch (err) {
-    showToast('Failed to copy');
-  }
-  document.body.removeChild(tempInput);
+function initCopyButtons() {
+  const COPY_ICON_PATHS = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+  const CHECK_ICON_PATHS = '<polyline points="20 6 9 17 4 12"></polyline>';
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.copy-doi-btn[data-copy-text]');
+    if (!btn) return;
+
+    const textToCopy = btn.getAttribute('data-copy-text');
+    const toastMsg = btn.getAttribute('data-copy-toast') || 'Link copied to clipboard!';
+    if (!textToCopy) return;
+
+    const labelEl = btn.querySelector('.copy-doi-label');
+    const iconEl = btn.querySelector('.copy-doi-icon');
+
+    if (labelEl && !btn.dataset.originalLabel) {
+      btn.dataset.originalLabel = labelEl.textContent;
+    }
+
+    copyToClipboard(textToCopy)
+      .then(() => {
+        showToast(toastMsg);
+
+        if (btn._copyResetTimer) {
+          clearTimeout(btn._copyResetTimer);
+        }
+
+        btn.classList.add('is-copied');
+        if (labelEl) labelEl.textContent = 'Copied Link!';
+        if (iconEl) iconEl.innerHTML = CHECK_ICON_PATHS;
+
+        btn._copyResetTimer = setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (labelEl && btn.dataset.originalLabel) {
+            labelEl.textContent = btn.dataset.originalLabel;
+          }
+          if (iconEl) iconEl.innerHTML = COPY_ICON_PATHS;
+          btn._copyResetTimer = null;
+        }, 2000);
+      })
+      .catch(() => {
+        showToast('Could not copy link. Please copy manually.');
+      });
+  });
 }
 
 function showToast(message) {
