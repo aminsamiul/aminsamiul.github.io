@@ -3,6 +3,9 @@
  * GIS & Spatial Data Analyst | Urban & Regional Planner
  */
 
+const ASSET_BASE = document.documentElement.getAttribute('data-base') || '';
+const resolveAsset = (path) => (path && !/^(https?:|data:|\/)/i.test(path) ? `${ASSET_BASE}${path}` : path);
+
 document.addEventListener('DOMContentLoaded', () => {
   initThemeSystem();
   initHeroGeospatialCanvas();
@@ -521,7 +524,7 @@ function initThesisGallery() {
         title="${img.caption}"
         aria-label="Preview thesis map ${idx + 1} of ${thesisGalleryImages.length}"
       >
-        <img src="${img.src}" alt="${img.caption}" loading="lazy" />
+        <img src="${resolveAsset(img.src)}" alt="${img.caption}" loading="lazy" />
       </button>
     `).join('');
   }
@@ -531,9 +534,10 @@ function initThesisGallery() {
     const nextIdx = ((index % total) + total) % total;
     window.currentThesisSlide = nextIdx;
     const item = thesisGalleryImages[nextIdx];
+    const resolvedSrc = resolveAsset(item.src);
 
     if (stageImg) {
-      stageImg.src = item.src;
+      stageImg.src = resolvedSrc;
       stageImg.alt = item.caption;
     }
     if (stageCounter) {
@@ -550,7 +554,7 @@ function initThesisGallery() {
     }
     if (lightbox && lightbox.classList.contains('is-open')) {
       if (lightboxImg) {
-        lightboxImg.src = item.src;
+        lightboxImg.src = resolvedSrc;
         lightboxImg.alt = item.caption;
       }
       if (lightboxCaption) {
@@ -802,7 +806,7 @@ function initProjectSystem() {
                   <div class="project-file-sub">${data.download.meta}</div>
                 </div>
               </div>
-              <a class="btn btn-primary btn-sm project-file-btn" href="${data.download.href}" download="${data.download.filename}">
+              <a class="btn btn-primary btn-sm project-file-btn" href="${resolveAsset(data.download.href)}" download="${data.download.filename}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 <span>Download .gdb</span>
               </a>
@@ -818,7 +822,7 @@ function initProjectSystem() {
             <div class="modal-gallery-grid">
               ${thesisGalleryImages.map((img, idx) => `
                 <button type="button" class="modal-gallery-item" onclick="openThesisLightbox(${idx})" title="Click to enlarge: ${img.caption}">
-                  <img src="${img.src}" alt="${img.caption}" loading="lazy" />
+                  <img src="${resolveAsset(img.src)}" alt="${img.caption}" loading="lazy" />
                   <span class="modal-gallery-num">#${idx + 1}</span>
                 </button>
               `).join('')}
