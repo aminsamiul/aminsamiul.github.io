@@ -465,6 +465,140 @@ function initGisLayerSimulator() {
 }
 
 /* ==========================================================================
+   Academic Thesis Maps Gallery & Lightbox (27 Maps & Figures)
+   ========================================================================== */
+
+const thesisGalleryImages = [
+  { src: 'images/thesis/FinalThesis_image15.png', caption: 'Rajshahi Land Surface Temperature Map (2024) with Slum Hotspots' },
+  { src: 'images/thesis/FinalThesis_image12.jpeg', caption: 'Land Use & Land Cover Change Map (2005–2024)' },
+  { src: 'images/thesis/FinalThesis_image3.png', caption: 'Rajshahi Land Surface Temperature Map (2005)' },
+  { src: 'images/thesis/FinalThesis_image4.png', caption: 'Academic Thesis Spatial Analysis Figure 4' },
+  { src: 'images/thesis/FinalThesis_image5.png', caption: 'Academic Thesis Spatial Analysis Figure 5' },
+  { src: 'images/thesis/FinalThesis_image7.png', caption: 'Academic Thesis Spatial Analysis Figure 7' },
+  { src: 'images/thesis/FinalThesis_image8.png', caption: 'Academic Thesis Spatial Analysis Figure 8' },
+  { src: 'images/thesis/FinalThesis_image9.png', caption: 'Academic Thesis Spatial Analysis Figure 9' },
+  { src: 'images/thesis/FinalThesis_image10.png', caption: 'Academic Thesis Spatial Analysis Figure 10' },
+  { src: 'images/thesis/FinalThesis_image11.png', caption: 'Academic Thesis Spatial Analysis Figure 11' },
+  { src: 'images/thesis/FinalThesis_image13.png', caption: 'Academic Thesis Spatial Analysis Figure 13' },
+  { src: 'images/thesis/FinalThesis_image14.png', caption: 'Academic Thesis Spatial Analysis Figure 14' },
+  { src: 'images/thesis/FinalThesis_image17.png', caption: 'Academic Thesis Spatial Analysis Figure 17' },
+  { src: 'images/thesis/FinalThesis_image19.png', caption: 'Academic Thesis Spatial Analysis Figure 19' },
+  { src: 'images/thesis/FinalThesis_image20.png', caption: 'Academic Thesis Spatial Analysis Figure 20' },
+  { src: 'images/thesis/FinalThesis_image21.png', caption: 'Academic Thesis Spatial Analysis Figure 21' },
+  { src: 'images/thesis/FinalThesis_image22.png', caption: 'Academic Thesis Spatial Analysis Figure 22' },
+  { src: 'images/thesis/FinalThesis_image23.png', caption: 'Academic Thesis Spatial Analysis Figure 23' },
+  { src: 'images/thesis/FinalThesis_image28.png', caption: 'Academic Thesis Spatial Analysis Figure 28' },
+  { src: 'images/thesis/FinalThesis_image29.jpeg', caption: 'Academic Thesis Spatial Analysis Figure 29' },
+  { src: 'images/thesis/FinalThesis_image30.jpeg', caption: 'Academic Thesis Spatial Analysis Figure 30' },
+  { src: 'images/thesis/FinalThesis_image31.jpeg', caption: 'Academic Thesis Spatial Analysis Figure 31' },
+  { src: 'images/thesis/FinalThesis_image32.jpeg', caption: 'Academic Thesis Spatial Analysis Figure 32' },
+  { src: 'images/thesis/FinalThesis_image33.jpeg', caption: 'Academic Thesis Spatial Analysis Figure 33' },
+  { src: 'images/thesis/FinalThesis_image35.jpeg', caption: 'Academic Thesis Spatial Analysis Figure 35' },
+  { src: 'images/thesis/FinalThesis_image36.jpeg', caption: 'Academic Thesis Spatial Analysis Figure 36' },
+  { src: 'images/thesis/FinalThesis_image37.jpeg', caption: 'Academic Thesis Spatial Analysis Figure 37' }
+];
+
+function initThesisGallery() {
+  const stageImg = document.getElementById('thesis-stage-img');
+  const stageCounter = document.getElementById('thesis-stage-counter');
+  const thumbStrip = document.getElementById('thesis-thumb-strip');
+  const lightbox = document.getElementById('image-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close-btn');
+  const lightboxPrev = document.getElementById('lightbox-prev-btn');
+  const lightboxNext = document.getElementById('lightbox-next-btn');
+
+  window.currentThesisSlide = 0;
+
+  if (thumbStrip) {
+    thumbStrip.innerHTML = thesisGalleryImages.map((img, idx) => `
+      <button
+        type="button"
+        class="project-thumb-btn${idx === 0 ? ' active' : ''}"
+        data-slide="${idx}"
+        onclick="setThesisSlide(${idx})"
+        title="${img.caption}"
+        aria-label="Preview thesis map ${idx + 1} of ${thesisGalleryImages.length}"
+      >
+        <img src="${img.src}" alt="${img.caption}" loading="lazy" />
+      </button>
+    `).join('');
+  }
+
+  window.setThesisSlide = function(index) {
+    const total = thesisGalleryImages.length;
+    const nextIdx = ((index % total) + total) % total;
+    window.currentThesisSlide = nextIdx;
+    const item = thesisGalleryImages[nextIdx];
+
+    if (stageImg) {
+      stageImg.src = item.src;
+      stageImg.alt = item.caption;
+    }
+    if (stageCounter) {
+      stageCounter.textContent = `🗺️ ${nextIdx + 1} / ${total} Maps`;
+    }
+    if (thumbStrip) {
+      thumbStrip.querySelectorAll('.project-thumb-btn').forEach((btn, i) => {
+        const isActive = i === nextIdx;
+        btn.classList.toggle('active', isActive);
+        if (isActive) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+    }
+    if (lightbox && lightbox.classList.contains('is-open')) {
+      if (lightboxImg) {
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.caption;
+      }
+      if (lightboxCaption) {
+        lightboxCaption.textContent = `${nextIdx + 1} / ${total} — ${item.caption}`;
+      }
+    }
+  };
+
+  window.stepThesisSlide = function(delta) {
+    window.setThesisSlide((window.currentThesisSlide || 0) + delta);
+  };
+
+  window.openThesisLightbox = function(index) {
+    if (!lightbox) return;
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    window.setThesisSlide(typeof index === 'number' ? index : (window.currentThesisSlide || 0));
+  };
+
+  window.closeThesisLightbox = function() {
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    const projectModal = document.getElementById('project-modal');
+    if (!projectModal || !projectModal.classList.contains('is-open')) {
+      document.body.style.overflow = '';
+    }
+  };
+
+  if (lightboxClose) lightboxClose.addEventListener('click', window.closeThesisLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => window.stepThesisSlide(-1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => window.stepThesisSlide(1));
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) window.closeThesisLightbox();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox || !lightbox.classList.contains('is-open')) return;
+    if (e.key === 'Escape') window.closeThesisLightbox();
+    else if (e.key === 'ArrowLeft') window.stepThesisSlide(-1);
+    else if (e.key === 'ArrowRight') window.stepThesisSlide(1);
+  });
+}
+
+/* ==========================================================================
    Project System: Filter & Case Study Modal
    ========================================================================== */
 
