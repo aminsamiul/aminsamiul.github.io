@@ -1019,22 +1019,31 @@ function showToast(message) {
 }
 
 /* ==========================================================================
-   Contact Form Validation & Feedback
+   Contact Form Validation & Live Email Delivery (FormSubmit + Mailto Fallback)
    ========================================================================== */
 
 function initContactForm() {
   const form = document.getElementById('contact-form');
   const statusEl = document.getElementById('form-status');
+  const submitBtn = document.getElementById('contact-submit-btn') || form?.querySelector('button[type="submit"]');
   if (!form || !statusEl) return;
 
-  form.addEventListener('submit', (e) => {
+  const RECIPIENT_EMAIL = 'aminsamiul968@gmail.com';
+  const ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    const honey = form.querySelector('input[name="_honey"]')?.value.trim();
+    if (honey) return; // Silently drop bot submissions
+
     const name = form.querySelector('input[name="name"]')?.value.trim();
     const email = form.querySelector('input[name="email"]')?.value.trim();
+    const subject = form.querySelector('input[name="subject"]')?.value.trim();
     const message = form.querySelector('textarea[name="message"]')?.value.trim();
 
-    if (!name || !email || !message) {
-      statusEl.textContent = 'Please complete all required fields.';
+    if (!name || !email || !subject || !message) {
+      statusEl.textContent = 'Please complete all required fields (Name, Email, Subject, and Message).';
       statusEl.className = 'form-status-msg error';
       return;
     }
@@ -1046,9 +1055,57 @@ function initContactForm() {
       return;
     }
 
-    statusEl.textContent = `Thank you, ${name}! Your inquiry is noted. Feel free to also email directly at aminsamiul968@gmail.com.`;
-    statusEl.className = 'form-status-msg success';
-    showToast('Message sent successfully!');
-    form.reset();
+    const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Sending...</span> <span>⏳</span>';
+    }
+    statusEl.textContent = 'Sending your message...';
+    statusEl.className = 'form-status-msg';
+    statusEl.style.display = 'block';
+
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _replyto: email,
+          subject,
+          _subject: `[Portfolio] ${subject}`,
+          message,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (response.ok && (result.success === true || result.success === 'true' || !result.message)) {
+        statusEl.textContent = `Thank you, ${name}! Your message has been sent directly to ${RECIPIENT_EMAIL}.`;
+        statusEl.className = 'form-status-msg success';
+        showToast('Email sent successfully!');
+        form.reset();
+      } else {
+        throw new Error(result.message || 'Email delivery failed');
+      }
+    } catch (err) {
+      const mailtoSubject = encodeURIComponent(subject);
+      const mailtoBody = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+      const mailtoHref = `mailto:${RECIPIENT_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+      statusEl.innerHTML = `Direct delivery couldn't connect right now. <a href="${mailtoHref}" style="color: inherit; text-decoration: underline; font-weight: 700;">Click here to send via your email app →</a>`;
+      statusEl.className = 'form-status-msg error';
+      showToast('Could not send directly — email app link ready.');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+    }
   });
 }

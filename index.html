@@ -1000,7 +1000,8 @@
           </div>
 
           <!-- Contact Form -->
-          <form class="contact-form reveal" id="contact-form" novalidate>
+          <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/aminsamiul968@gmail.com" method="POST" novalidate>
+            <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="form-group">
               <label class="form-label" for="form-name">Your Full Name *</label>
               <input type="text" id="form-name" name="name" class="form-input" placeholder="e.g. Dr. Alex Morgan" required />
@@ -1012,11 +1013,16 @@
             </div>
 
             <div class="form-group">
+              <label class="form-label" for="form-subject">Subject *</label>
+              <input type="text" id="form-subject" name="subject" class="form-input" placeholder="e.g. GIS Consultancy / Research Collaboration" required />
+            </div>
+
+            <div class="form-group">
               <label class="form-label" for="form-message">Project Details / Message *</label>
               <textarea id="form-message" name="message" class="form-textarea" rows="4" placeholder="Describe your project, timeline, or consultation scope..." required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <button type="submit" class="btn btn-primary" id="contact-submit-btn" style="width: 100%;">
               <span>Send Message</span> <span>✉️</span>
             </button>
 
