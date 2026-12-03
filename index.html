@@ -375,8 +375,30 @@
           <!-- Project 4: Academic Thesis -->
           <article class="project-card reveal" data-category="remote-sensing research">
             <div>
-              <div class="project-tag-pill">Springer Shortlisted • Thesis</div>
+              <div class="project-tag-pill">Academic Thesis</div>
               <h3 class="project-title">Urban Change &amp; Thermal Inequity (Rajshahi)</h3>
+
+              <!-- Interactive Thesis Maps Showcase -->
+              <div class="project-media-gallery" id="thesis-card-gallery">
+                <div class="project-media-stage">
+                  <img
+                    id="thesis-stage-img"
+                    src="images/thesis/FinalThesis_image15.png"
+                    alt="Rajshahi Land Surface Temperature Map 2024 — Academic Thesis"
+                    class="project-stage-img"
+                    loading="lazy"
+                    onclick="openThesisLightbox(window.currentThesisSlide || 0)"
+                  />
+                  <span class="project-media-badge" id="thesis-stage-counter">🗺️ 1 / 27 Maps</span>
+                  <button class="media-nav-btn media-nav-prev" type="button" onclick="stepThesisSlide(-1)" aria-label="Previous thesis map">‹</button>
+                  <button class="media-nav-btn media-nav-next" type="button" onclick="stepThesisSlide(1)" aria-label="Next thesis map">›</button>
+                  <button class="media-zoom-btn" type="button" onclick="openThesisLightbox(window.currentThesisSlide || 0)" title="View full-screen gallery" aria-label="Open full-screen thesis map gallery">⤢ Expand</button>
+                </div>
+                <div class="project-thumb-strip" id="thesis-thumb-strip" aria-label="Thesis map thumbnails">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+
               <p class="project-desc">
                 Integrated Landsat thermal remote sensing, spatial statistics, and socio-demographic microdata to map Land Surface Temperature (LST) disparities and heat vulnerability of marginalized populations.
               </p>
@@ -389,7 +411,7 @@
             </div>
             <div class="project-footer">
               <button class="details-trigger-btn" onclick="openProjectModal('thesis-heat')" type="button">
-                <span>View Case Study</span> <span>→</span>
+                <span>View Case Study &amp; 27 Maps</span> <span>→</span>
               </button>
             </div>
           </article>
@@ -504,6 +526,17 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Image Lightbox Modal for Thesis Maps -->
+    <div class="lightbox-overlay" id="image-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Thesis map full-screen viewer">
+      <button class="lightbox-close-btn" id="lightbox-close-btn" type="button" aria-label="Close image viewer">✕</button>
+      <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev-btn" type="button" aria-label="Previous map">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="Academic Thesis Map" />
+        <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-nav-btn lightbox-next" id="lightbox-next-btn" type="button" aria-label="Next map">›</button>
     </div>
 
     <!-- Experience Timeline Section -->

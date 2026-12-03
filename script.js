@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealAnimations();
   initStatsCounters();
   initGisLayerSimulator();
+  initThesisGallery();
   initProjectSystem();
   initSkillSearch();
   initCopyButtons();
@@ -524,7 +525,7 @@ const projectDetailsDatabase = {
     tools: ['ArcGIS', 'Digital Elevation Modeling (DEM)', 'Multi-Criteria Evaluation (MCE)', 'Cartography']
   },
   'thesis-heat': {
-    badge: 'Academic Thesis (Springer Shortlisted)',
+    badge: 'Academic Thesis',
     title: 'Urban Change and Thermal Inequity: LST & Heat Vulnerability in Rajshahi',
     client: 'RUET Academic Thesis (Supervisor: Sakib Zubayer)',
     overview: 'Comprehensive empirical investigation integrating Landsat thermal remote sensing, spatial statistics, and socio-demographic microdata to map urban thermal disparities and vulnerability among marginalized populations.',
@@ -536,12 +537,9 @@ const projectDetailsDatabase = {
       {
         heading: 'Socio-Spatial Vulnerability Index',
         content: 'Constructed an integrated Urban Thermal Vulnerability Index (UTVI) using spatial autocorrelation (Moran\'s I) and Hot Spot Analysis (Getis-Ord Gi*) to pinpoint clusters of marginalized communities facing acute heat stress.'
-      },
-      {
-        heading: 'Academic Recognition',
-        content: 'Abstract shortlisted for book chapter publication in the prestigious Springer Disaster Risk Reduction series.'
       }
     ],
+    gallery: true,
     tools: ['Google Earth Engine', 'Landsat 4-9', 'Spatial Statistics', 'LST Extraction', 'Policy Analysis']
   },
   'rural-lulc-study': {
@@ -645,12 +643,30 @@ function initProjectSystem() {
     if (modalOverview) modalOverview.textContent = data.overview;
 
     if (modalBody) {
-      modalBody.innerHTML = data.sections.map((s) => `
+      let bodyHtml = data.sections.map((s) => `
         <div>
           <div class="modal-section-h">${s.heading}</div>
           <p>${s.content}</p>
         </div>
       `).join('');
+
+      if (data.gallery && Array.isArray(thesisGalleryImages) && thesisGalleryImages.length) {
+        bodyHtml += `
+          <div>
+            <div class="modal-section-h">Thesis Maps &amp; Analytical Figures (${thesisGalleryImages.length})</div>
+            <div class="modal-gallery-grid">
+              ${thesisGalleryImages.map((img, idx) => `
+                <button type="button" class="modal-gallery-item" onclick="openThesisLightbox(${idx})" title="Click to enlarge: ${img.caption}">
+                  <img src="${img.src}" alt="${img.caption}" loading="lazy" />
+                  <span class="modal-gallery-num">#${idx + 1}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      modalBody.innerHTML = bodyHtml;
     }
 
     if (modalTechStack) {
