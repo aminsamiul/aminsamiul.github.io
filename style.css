@@ -2033,8 +2033,8 @@ section[id] {
 
 .toast-container {
   position: fixed;
-  bottom: 2rem;
-  right: 2rem;
+  bottom: 8.25rem;
+  right: 1.5rem;
   z-index: 3000;
   display: flex;
   flex-direction: column;
@@ -2094,7 +2094,7 @@ section[id] {
 
 .back-to-top-btn.visible {
   opacity: 1;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .back-to-top-btn:hover {
@@ -2377,4 +2377,185 @@ h1, h2, h3, h4, p, a, span {
 
 /* Ensure mobile dock never overlaps footer or interactive content */
 main { padding-bottom: 0; }
+
+/* ==========================================================================
+   Bottom-Right Floating WhatsApp & Quick-Action Dock
+   ========================================================================== */
+
+.floating-action-dock {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.5rem;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.quick-dock-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.95);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-action-dock.is-expanded .quick-dock-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.dock-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.dock-mini-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateX(-3px);
+}
+
+.dock-fab-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dock-toggle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dock-toggle-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: scale(1.07);
+}
+
+.floating-action-dock.is-expanded .dock-toggle-btn {
+  transform: rotate(45deg);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.whatsapp-fab {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.42);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  text-decoration: none;
+}
+
+.whatsapp-fab::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  animation: waPulse 2.4s infinite;
+  pointer-events: none;
+}
+
+.whatsapp-fab:hover {
+  transform: translateY(-3px) scale(1.07);
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.55);
+  color: #ffffff;
+}
+
+.whatsapp-fab:focus-visible,
+.dock-toggle-btn:focus-visible,
+.dock-mini-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.whatsapp-fab-tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: var(--surface-strong);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.whatsapp-fab:hover .whatsapp-fab-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@keyframes waPulse {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  70% { transform: scale(1.22); opacity: 0; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .floating-action-dock {
+    bottom: 1.25rem;
+    right: 1rem;
+  }
+  .whatsapp-fab {
+    width: 46px;
+    height: 46px;
+  }
+  .whatsapp-fab-tooltip {
+    display: none;
+  }
+}
+
+@media print {
+  .floating-action-dock {
+    display: none !important;
+  }
+}
 

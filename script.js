@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectSystem();
   initSkillSearch();
   initCopyButtons();
+  initFloatingActionDock();
   initContactForm();
 });
 
@@ -1016,6 +1017,106 @@ function showToast(message) {
   setTimeout(() => {
     toast.remove();
   }, 2800);
+}
+
+/* ==========================================================================
+   Bottom-Right Floating WhatsApp & Quick-Action Dock
+   ========================================================================== */
+
+function initFloatingActionDock() {
+  if (document.getElementById('floating-action-dock')) return;
+
+  const WHATSAPP_URL = 'https://wa.me/qr/RU3WSMBYZIPUK1';
+  const cvPdfHref = resolveAsset('Samiul_Amin_GIS_Urban_Planning_CV.pdf');
+
+  const dock = document.createElement('div');
+  dock.id = 'floating-action-dock';
+  dock.className = 'floating-action-dock no-print';
+  dock.setAttribute('aria-label', 'Quick contact and actions');
+
+  dock.innerHTML = `
+    <div class="quick-dock-menu" id="quick-dock-menu" aria-hidden="true">
+      <a class="dock-mini-btn" href="mailto:aminsamiul968@gmail.com" title="Send Email">
+        <span>✉️</span> <span>Email Me</span>
+      </a>
+      <a class="dock-mini-btn" href="tel:+8801817057387" title="Call +880 1817-057387">
+        <span>📞</span> <span>Call Now</span>
+      </a>
+      <a class="dock-mini-btn" href="https://linkedin.com/in/aminsamiul" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile">
+        <span>🔗</span> <span>LinkedIn</span>
+      </a>
+      <a class="dock-mini-btn" href="${cvPdfHref}" download="Samiul_Amin_CV.pdf" title="Download CV PDF">
+        <span>📄</span> <span>Download CV</span>
+      </a>
+      <button type="button" class="dock-mini-btn" id="dock-share-btn" title="Copy current page link">
+        <span>📋</span> <span>Copy Page Link</span>
+      </button>
+    </div>
+
+    <div class="dock-fab-row">
+      <button
+        type="button"
+        class="dock-toggle-btn"
+        id="dock-toggle-btn"
+        aria-expanded="false"
+        aria-controls="quick-dock-menu"
+        aria-label="Toggle quick actions menu"
+        title="Quick actions"
+      >+</button>
+
+      <a
+        class="whatsapp-fab"
+        href="${WHATSAPP_URL}"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Samiul Amin on WhatsApp"
+        title="Chat on WhatsApp"
+      >
+        <span class="whatsapp-fab-tooltip">Chat on WhatsApp</span>
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.2 28.8l6.58-1.72a12.74 12.74 0 0 0 6.22 1.61h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.004 3.2zm0 23.33h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-3.9 1.02 1.04-3.8-.25-.4a10.58 10.58 0 0 1-1.63-5.64c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.51 3.12a10.56 10.56 0 0 1 3.11 7.52c0 5.86-4.77 10.62-10.71 10.62zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+        </svg>
+      </a>
+    </div>
+  `;
+
+  document.body.appendChild(dock);
+
+  const toggleBtn = document.getElementById('dock-toggle-btn');
+  const menu = document.getElementById('quick-dock-menu');
+  const shareBtn = document.getElementById('dock-share-btn');
+
+  function setDockOpen(open) {
+    dock.classList.toggle('is-expanded', open);
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
+    if (menu) menu.setAttribute('aria-hidden', String(!open));
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDockOpen(!dock.classList.contains('is-expanded'));
+    });
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', () => {
+      window.copyContact(window.location.href, 'Page link copied to clipboard!');
+      setDockOpen(false);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (dock.classList.contains('is-expanded') && !dock.contains(e.target)) {
+      setDockOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dock.classList.contains('is-expanded')) {
+      setDockOpen(false);
+    }
+  });
 }
 
 /* ==========================================================================
