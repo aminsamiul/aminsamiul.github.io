@@ -544,6 +544,27 @@ const projectDetailsDatabase = {
     ],
     tools: ['Google Earth Engine', 'Landsat 4-9', 'Spatial Statistics', 'LST Extraction', 'Policy Analysis']
   },
+  'rural-lulc-study': {
+    badge: 'Peer-Reviewed Journal Publication',
+    title: 'Land Use Change, Driving Mechanisms & Future Rural Land Use Planning (Manda, Naogaon)',
+    client: 'Journal of Experimental Sciences (Vol. 17, pp. 1–9, Oct 2026) • Corresponding Author',
+    overview: 'Empirical study combining multi-temporal LULC classification (2017–2022) and structured household surveys in Manda Upazila, Naogaon District to quantify rural agricultural land conversion, identify socioeconomic driving forces, and formulate policy-aligned land use planning strategies.',
+    sections: [
+      {
+        heading: 'LULC Change Detection (2017–2022)',
+        content: 'Mapped multi-temporal land cover changes across Manda Upazila, revealing that built-up areas doubled from 12% to 24% while vegetation cover dropped from 10% to 4%, water bodies fell from 6% to 3%, and agricultural land declined from 71% to 69%.'
+      },
+      {
+        heading: 'Statistical Analysis & Driving Mechanisms',
+        content: 'Applied descriptive statistics, Pearson correlation, ANOVA, and regression modeling to rural household survey data (N = 60). Identified low agricultural profitability (36.23%), market forces (18.84%), population growth (14.49%), and land fragmentation (10.14%) as primary drivers, with 67% reporting reduced agricultural productivity.'
+      },
+      {
+        heading: 'Policy Recommendations & Publication Info',
+        content: 'Proposed rural land use zoning, wetland protection, compact institutional placement, and agro-industrial incentives aligned with the National Land Use Policy (79.71% rated planning very important; 84.06% favored agriculture-based industries). Published in Journal of Experimental Sciences, 2026, 17: 1–9. DOI: 10.25081/jes.2026.v17.10104.'
+      }
+    ],
+    tools: ['LULC Classification', 'GIS Mapping', 'SPSS', 'ANOVA & Regression', 'Policy Analysis', 'DOI: 10.25081/jes.2026.v17.10104']
+  },
   'jute-study': {
     badge: 'Peer-Reviewed Journal Publication',
     title: 'Constraints of Jute Cultivation & Market Value Analysis (Paba, Rajshahi)',
