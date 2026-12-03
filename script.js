@@ -1156,6 +1156,25 @@ function initContactForm() {
       return;
     }
 
+    const encodedSubject = encodeURIComponent(subject);
+    const encodedBody = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${RECIPIENT_EMAIL}&su=${encodedSubject}&body=${encodedBody}`;
+    const mailtoHref = `mailto:${RECIPIENT_EMAIL}?subject=${encodedSubject}&body=${encodedBody}`;
+    const isLocalPreview =
+      window.location.protocol === 'file:' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+
+    // FormSubmit AJAX requires a live public domain; on localhost open pre-filled Gmail compose immediately
+    if (isLocalPreview) {
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      statusEl.innerHTML = `Opening Gmail with your pre-filled message to <strong>${RECIPIENT_EMAIL}</strong>. <br><a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 700;">Open in Gmail ↗</a> &bull; <a href="${mailtoHref}" style="color: inherit; text-decoration: underline; font-weight: 700;">Use Default Email App →</a>`;
+      statusEl.className = 'form-status-msg success';
+      showToast('Opening Gmail compose with your message!');
+      form.reset();
+      return;
+    }
+
     const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -1166,42 +1185,38 @@ function initContactForm() {
     statusEl.style.display = 'block';
 
     try {
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('_replyto', email);
+      formData.append('subject', subject);
+      formData.append('_subject', `[Portfolio] ${subject}`);
+      formData.append('message', message);
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+
       const response = await fetch(ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          _replyto: email,
-          subject,
-          _subject: `[Portfolio] ${subject}`,
-          message,
-          _template: 'table',
-          _captcha: 'false'
-        })
+        headers: { 'Accept': 'application/json' },
+        body: formData
       });
 
       const result = await response.json().catch(() => ({}));
+      const isOk = response.ok && (result.success === true || result.success === 'true');
 
-      if (response.ok && (result.success === true || result.success === 'true' || !result.message)) {
+      if (isOk) {
         statusEl.textContent = `Thank you, ${name}! Your message has been sent directly to ${RECIPIENT_EMAIL}.`;
         statusEl.className = 'form-status-msg success';
         showToast('Email sent successfully!');
         form.reset();
       } else {
-        throw new Error(result.message || 'Email delivery failed');
+        throw new Error(result.message || 'Email delivery requires activation');
       }
     } catch (err) {
-      const mailtoSubject = encodeURIComponent(subject);
-      const mailtoBody = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-      const mailtoHref = `mailto:${RECIPIENT_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
-
-      statusEl.innerHTML = `Direct delivery couldn't connect right now. <a href="${mailtoHref}" style="color: inherit; text-decoration: underline; font-weight: 700;">Click here to send via your email app →</a>`;
-      statusEl.className = 'form-status-msg error';
-      showToast('Could not send directly — email app link ready.');
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      statusEl.innerHTML = `Opened Gmail with your pre-filled message! You can also click: <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 700;">Send via Gmail ↗</a> &bull; <a href="${mailtoHref}" style="color: inherit; text-decoration: underline; font-weight: 700;">Send via Email App →</a>`;
+      statusEl.className = 'form-status-msg success';
+      showToast('Opened Gmail compose with your message!');
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
