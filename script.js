@@ -622,6 +622,12 @@ const projectDetailsDatabase = {
         content: 'Generated comprehensive cartographic atlases including Land Use Zoning Plans, Ward Action Plans, Infrastructure Development Proposals, and Drainage Master Plans used directly by municipal authorities and LGED executive engineers.'
       }
     ],
+    download: {
+      name: 'IUGIP_Chudanga_Alamdanga.gdb',
+      meta: 'Alamdanga Pourashava Sample Esri File Geodatabase • 24.8 MB (.zip)',
+      href: 'data/IUGIP_Chudanga_Alamdanga.gdb.zip',
+      filename: 'IUGIP_Chudanga_Alamdanga.gdb.zip'
+    },
     tools: ['ArcGIS Pro', 'ArcMap', 'QGIS', 'Spatial Analyst', 'Geodatabase Design', 'Topological Modeling']
   },
   'lged-utmidp': {
@@ -783,6 +789,27 @@ function initProjectSystem() {
           <p>${s.content}</p>
         </div>
       `).join('');
+
+      if (data.download) {
+        bodyHtml += `
+          <div>
+            <div class="modal-section-h">Sample Geodatabase Deliverable</div>
+            <div class="project-file-card">
+              <div class="project-file-info">
+                <span class="project-file-icon" aria-hidden="true">🗄️</span>
+                <div class="project-file-meta">
+                  <div class="project-file-name">${data.download.name}</div>
+                  <div class="project-file-sub">${data.download.meta}</div>
+                </div>
+              </div>
+              <a class="btn btn-primary btn-sm project-file-btn" href="${data.download.href}" download="${data.download.filename}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download .gdb</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }
 
       if (data.gallery && Array.isArray(thesisGalleryImages) && thesisGalleryImages.length) {
         bodyHtml += `
