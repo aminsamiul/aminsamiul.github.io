@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Featured GIS, LGED master planning, remote sensing, academic thesis maps, and peer-reviewed research projects by Samiul Amin." />
+  <meta name="author" content="Samiul Amin" />
+  <meta property="og:title" content="Projects & Case Studies | Samiul Amin" />
+  <meta property="og:description" content="Featured GIS, LGED master planning, remote sensing, academic thesis maps, and peer-reviewed research projects by Samiul Amin." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aminsamiul.github.io/projects/" />
+  <meta property="og:image" content="https://aminsamiul.github.io/portrait.jpg" />
+
+  <title>Projects & Case Studies | Samiul Amin</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../style.css" />
+  <script defer src="../script.js"></script>
+</head>
+<body class="theme-dark">
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="logo" href="../" aria-label="Samiul Amin Home">
+        <span class="logo-mark">SA</span>
+        <span class="logo-text">Samiul Amin</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../">Home</a></li>
+        <li><a href="../about/">About</a></li>
+        <li><a href="../projects/" class="active" aria-current="page">Projects</a></li>
+        <li><a href="../experience/">Experience</a></li>
+        <li><a href="../research/">Research</a></li>
+        <li><a href="../skills/">Skills</a></li>
+        <li><a href="../references/">References</a></li>
+        <li><a href="../contact/">Contact</a></li>
+        <li><a class="nav-cv-pill" href="../cv/" title="Open Dedicated Interactive Curriculum Vitae">📄 View CV ↗</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">🌙</button>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Featured Projects Section (Interactive Grid) -->
+    <section id="projects" class="section">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="section-tag">Featured Projects</span>
+          <h2 class="section-title">Master Planning, Spatial Research &amp; Feasibility</h2>
+          <p class="section-desc">Selected consultancy assignments, national development programs, and peer-reviewed research.</p>
+        </div>
+
+        <!-- Project Filter Buttons -->
+        <div class="project-filter-bar reveal">
+          <button class="filter-btn active" data-filter="all" type="button">All Projects (7)</button>
+          <button class="filter-btn" data-filter="lged" type="button">LGED Master Plans</button>
+          <button class="filter-btn" data-filter="remote-sensing" type="button">Remote Sensing &amp; Climate</button>
+          <button class="filter-btn" data-filter="feasibility" type="button">Feasibility Studies</button>
+          <button class="filter-btn" data-filter="research" type="button">Research &amp; Field Studies</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+          
+          <!-- Project 1: LGED IUGIP -->
+          <article class="project-card reveal" data-category="lged">
+            <div>
+              <div class="project-tag-pill">LGED • IUGIP</div>
+              <h3 class="project-title">15 Pourashava Master Plans</h3>
+              <p class="project-desc">
+                Developed analytical frameworks and enterprise geodatabases for 15 Pourashavas under LGED. Performed spatial analysis of land use, drainage networks, and urban growth patterns using ArcGIS Pro and QGIS.
+              </p>
+
+              <!-- Sample Geodatabase Download Card -->
+              <div class="project-file-card">
+                <div class="project-file-info">
+                  <span class="project-file-icon" aria-hidden="true">🗄️</span>
+                  <div class="project-file-meta">
+                    <div class="project-file-name">IUGIP_Chudanga_Alamdanga.gdb</div>
+                    <div class="project-file-sub">Alamdanga Sample File Geodatabase &bull; 24.8 MB (.zip)</div>
+                  </div>
+                </div>
+                <a
+                  class="btn btn-primary btn-sm project-file-btn"
+                  href="../data/IUGIP_Chudanga_Alamdanga.gdb.zip"
+                  download="IUGIP_Chudanga_Alamdanga.gdb.zip"
+                  title="Download Alamdanga Pourashava File Geodatabase (.gdb.zip)"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  <span>Download .gdb</span>
+                </a>
+              </div>
+
+              <div class="project-tech-stack">
+                <span class="tech-tag">ArcGIS Pro</span>
+                <span class="tech-tag">QGIS</span>
+                <span class="tech-tag">Geodatabases</span>
+                <span class="tech-tag">Land Use Modeling</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <button class="details-trigger-btn" onclick="openProjectModal('lged-iugip')" type="button">
+                <span>View Case Study</span> <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: LGED UTMIDP -->
+          <article class="project-card reveal" data-category="lged">
+            <div>
+              <div class="project-tag-pill">LGED • UTMIDP</div>
+              <h3 class="project-title">Upazila Town Spatial Sampling Framework</h3>
+              <p class="project-desc">
+                Designed GIS-based spatial sampling frameworks for socio-economic surveys across three (3) non-municipal Upazilas, identifying infrastructure service gaps to guide capital investment.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Spatial Sampling</span>
+                <span class="tech-tag">Accessibility Modeling</span>
+                <span class="tech-tag">KoboToolbox</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <button class="details-trigger-btn" onclick="openProjectModal('lged-utmidp')" type="button">
+                <span>View Case Study</span> <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: Cantonment Boards Feasibility -->
+          <article class="project-card reveal" data-category="feasibility">
+            <div>
+              <div class="project-tag-pill">Ministry of Defense</div>
+              <h3 class="project-title">Barisal &amp; Ramu Cantonment Infrastructure Feasibility</h3>
+              <p class="project-desc">
+                Prepared GIS base maps, multicriteria locational suitability analysis, and site context assessments for physical infrastructure facilities in newly established Cantonment Boards.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Site Suitability</span>
+                <span class="tech-tag">Digital Elevation</span>
+                <span class="tech-tag">Feasibility Report</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <button class="details-trigger-btn" onclick="openProjectModal('mod-cantonment')" type="button">
+                <span>View Case Study</span> <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4: Academic Thesis -->
+          <article class="project-card reveal" data-category="remote-sensing research">
+            <div>
+              <div class="project-tag-pill">Academic Thesis</div>
+              <h3 class="project-title">Urban Change &amp; Thermal Inequity (Rajshahi)</h3>
+
+              <!-- Interactive Thesis Maps Showcase -->
+              <div class="project-media-gallery" id="thesis-card-gallery">
+                <div class="project-media-stage">
+                  <img
+                    id="thesis-stage-img"
+                    src="../images/thesis/FinalThesis_image15.png"
+                    alt="Rajshahi Land Surface Temperature Map 2024 — Academic Thesis"
+                    class="project-stage-img"
+                    loading="lazy"
+                    onclick="openThesisLightbox(window.currentThesisSlide || 0)"
+                  />
+                  <span class="project-media-badge" id="thesis-stage-counter">🗺️ 1 / 27 Maps</span>
+                  <button class="media-nav-btn media-nav-prev" type="button" onclick="stepThesisSlide(-1)" aria-label="Previous thesis map">‹</button>
+                  <button class="media-nav-btn media-nav-next" type="button" onclick="stepThesisSlide(1)" aria-label="Next thesis map">›</button>
+                  <button class="media-zoom-btn" type="button" onclick="openThesisLightbox(window.currentThesisSlide || 0)" title="View full-screen gallery" aria-label="Open full-screen thesis map gallery">⤢ Expand</button>
+                </div>
+                <div class="project-thumb-strip" id="thesis-thumb-strip" aria-label="Thesis map thumbnails">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+
+              <p class="project-desc">
+                Integrated Landsat thermal remote sensing, spatial statistics, and socio-demographic microdata to map Land Surface Temperature (LST) disparities and heat vulnerability of marginalized populations.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Google Earth Engine</span>
+                <span class="tech-tag">Landsat 4–9</span>
+                <span class="tech-tag">LST Extraction</span>
+                <span class="tech-tag">Spatial Statistics</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <button class="details-trigger-btn" onclick="openProjectModal('thesis-heat')" type="button">
+                <span>View Case Study &amp; 27 Maps</span> <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 5: Rural Land Use Change Journal Paper (JES) -->
+          <article class="project-card reveal" data-category="remote-sensing research">
+            <div>
+              <div class="project-tag-pill">Peer-Reviewed Journal</div>
+              <h3 class="project-title">Rural Land Use Change &amp; Planning (Manda, Naogaon)</h3>
+              <p class="project-desc">
+                Empirical LULC analysis (2017–2022) and household survey study examining agricultural land loss, driving mechanisms, and rural land use policy in Manda Upazila, Naogaon (Published in Journal of Experimental Sciences, Oct 2026).
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">JES Journal</span>
+                <button
+                  type="button"
+                  class="tech-tag copy-doi-btn"
+                  data-copy-text="https://doi.org/10.25081/jes.2026.v17.10104"
+                  data-copy-toast="DOI link copied to clipboard!"
+                  title="Click to copy DOI link"
+                  aria-label="Copy DOI link https://doi.org/10.25081/jes.2026.v17.10104"
+                >
+                  <svg class="copy-doi-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span class="copy-doi-label">DOI: 10.25081/jes.2026.v17.10104</span>
+                </button>
+                <span class="tech-tag">LULC Mapping</span>
+                <span class="tech-tag">SPSS &amp; ANOVA</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <button class="details-trigger-btn" onclick="openProjectModal('rural-lulc-study')" type="button">
+                <span>View Case Study</span> <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 6: Jute Journal Paper -->
+          <article class="project-card reveal" data-category="research">
+            <div>
+              <div class="project-tag-pill">Peer-Reviewed Journal</div>
+              <h3 class="project-title">Jute Cultivation &amp; Market Value Constraints</h3>
+              <p class="project-desc">
+                Field-based agricultural research analyzing value chains, market intermediaries, and participatory development in Paba Upazila, Rajshahi (Published in IJSA, March 2024).
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">IJSA Journal</span>
+                <button
+                  type="button"
+                  class="tech-tag copy-doi-btn"
+                  data-copy-text="https://doi.org/10.25081/jsa.2025.v9.9504"
+                  data-copy-toast="DOI link copied to clipboard!"
+                  title="Click to copy DOI link"
+                  aria-label="Copy DOI link https://doi.org/10.25081/jsa.2025.v9.9504"
+                >
+                  <svg class="copy-doi-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span class="copy-doi-label">DOI: 10.25081/jsa.2025.v9.9504</span>
+                </button>
+                <span class="tech-tag">Quantitative Survey</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <button class="details-trigger-btn" onclick="openProjectModal('jute-study')" type="button">
+                <span>View Case Study</span> <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 7: Betar Study -->
+          <article class="project-card reveal" data-category="research">
+            <div>
+              <div class="project-tag-pill">Bangladesh Betar &amp; PDRC</div>
+              <h3 class="project-title">Socio-Economic &amp; Cultural Development Study</h3>
+              <p class="project-desc">
+                Facilitated 3 FGDs and 15 KIIs across Northern Bangladesh evaluating the developmental and cultural impact of national public broadcasting; authored qualitative research reports.
+              </p>
+              <div class="project-tech-stack">
+                <span class="tech-tag">Qualitative Synthesis</span>
+                <span class="tech-tag">FGD &amp; KII</span>
+                <span class="tech-tag">Technical Reporting</span>
+              </div>
+            </div>
+            <div class="project-footer">
+              <button class="details-trigger-btn" onclick="openProjectModal('betar-study')" type="button">
+                <span>View Case Study</span> <span>→</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Project Details Modal -->
+    <div class="modal-overlay" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-container">
+        <button class="modal-close-btn" id="modal-close-btn" type="button" aria-label="Close project modal">✕</button>
+        
+        <span class="modal-badge" id="modal-project-badge">Project Category</span>
+        <h3 class="modal-title" id="modal-project-title">Project Title</h3>
+        <p style="font-size: 0.9rem; color: var(--primary); font-weight: 600; margin-bottom: 0.75rem;" id="modal-project-client">Client / Program</p>
+        <p style="font-size: 0.96rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.25rem;" id="modal-project-overview">Overview text</p>
+        
+        <div class="modal-body" id="modal-project-body">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem;">Tools &amp; Methodologies:</div>
+          <div class="project-tech-stack" id="modal-project-tech">
+            <!-- Tech stack chips -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Lightbox Modal for Thesis Maps -->
+    <div class="lightbox-overlay" id="image-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Thesis map full-screen viewer">
+      <button class="lightbox-close-btn" id="lightbox-close-btn" type="button" aria-label="Close image viewer">✕</button>
+      <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev-btn" type="button" aria-label="Previous map">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="Academic Thesis Map" />
+        <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-nav-btn lightbox-next" id="lightbox-next-btn" type="button" aria-label="Next map">›</button>
+    </div>
+  </main>
+
+  <!-- Back to Top with Circular Scroll Ring -->
+  <button class="back-to-top-btn" id="back-to-top" type="button" aria-label="Scroll back to top">
+    <svg class="scroll-ring" viewBox="0 0 50 50" aria-hidden="true">
+      <circle class="scroll-ring-circle" id="scroll-ring-circle" cx="25" cy="25" r="22"></circle>
+    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p style="font-weight: 600; color: var(--text); margin-bottom: 0.4rem;">Samiul Amin &bull; GIS &amp; Spatial Data Analyst / Urban &amp; Regional Planner</p>
+      <p>© <span id="year"></span> Samiul Amin. All rights reserved. &bull; <a href="../" style="color: var(--primary); text-decoration: underline;">Back to Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>

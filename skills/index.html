@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive skill matrix covering GIS software, cartography, remote sensing, survey tools, and statistical analysis." />
+  <meta name="author" content="Samiul Amin" />
+  <meta property="og:title" content="Skills & Geospatial Stack | Samiul Amin" />
+  <meta property="og:description" content="Interactive skill matrix covering GIS software, cartography, remote sensing, survey tools, and statistical analysis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aminsamiul.github.io/skills/" />
+  <meta property="og:image" content="https://aminsamiul.github.io/portrait.jpg" />
+
+  <title>Skills & Geospatial Stack | Samiul Amin</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../style.css" />
+  <script defer src="../script.js"></script>
+</head>
+<body class="theme-dark">
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="logo" href="../" aria-label="Samiul Amin Home">
+        <span class="logo-mark">SA</span>
+        <span class="logo-text">Samiul Amin</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../">Home</a></li>
+        <li><a href="../about/">About</a></li>
+        <li><a href="../projects/">Projects</a></li>
+        <li><a href="../experience/">Experience</a></li>
+        <li><a href="../research/">Research</a></li>
+        <li><a href="../skills/" class="active" aria-current="page">Skills</a></li>
+        <li><a href="../references/">References</a></li>
+        <li><a href="../contact/">Contact</a></li>
+        <li><a class="nav-cv-pill" href="../cv/" title="Open Dedicated Interactive Curriculum Vitae">📄 View CV ↗</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">🌙</button>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Interactive Skills & Technology Matrix -->
+    <section id="skills" class="section">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="section-tag">Skills &amp; Technologies</span>
+          <h2 class="section-title">Geospatial Tools, Data Stack &amp; Field Methods</h2>
+          <p class="section-desc">Interactive skill explorer across GIS software, cartography, remote sensing, survey tools, and statistical analysis.</p>
+        </div>
+
+        <!-- Realtime Search Box -->
+        <div class="skills-control-bar reveal">
+          <div class="skills-search-box">
+            <span class="skills-search-icon">🔍</span>
+            <input type="text" id="skill-search-input" class="skills-search-input" placeholder="Type to search skill (e.g. ArcMap, QGIS, GEE, SPSS, KoboToolbox...)" aria-label="Search skills" />
+          </div>
+        </div>
+
+        <!-- Categorized Skills Grid -->
+        <div class="skills-categories-grid reveal">
+          
+          <!-- Category 1 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <span>🛰️</span> GIS &amp; Geospatial Technologies
+            </div>
+            <div class="skill-pills-container">
+              <span class="skill-badge">ArcMap</span>
+              <span class="skill-badge">ArcGIS Pro</span>
+              <span class="skill-badge">QGIS</span>
+              <span class="skill-badge">Google Earth Engine (GEE)</span>
+              <span class="skill-badge">Landsat 4–9 Processing</span>
+              <span class="skill-badge">Geodatabase Architecture</span>
+              <span class="skill-badge">Spatial Database Development</span>
+              <span class="skill-badge">Spatial Analysis</span>
+              <span class="skill-badge">Topology Validation</span>
+              <span class="skill-badge">Data QA &amp; Cleaning</span>
+            </div>
+          </div>
+
+          <!-- Category 2 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <span>🗺️</span> Cartography &amp; Spatial Design
+            </div>
+            <div class="skill-pills-container">
+              <span class="skill-badge">Thematic Mapping</span>
+              <span class="skill-badge">Map Layout Design</span>
+              <span class="skill-badge">AutoCAD</span>
+              <span class="skill-badge">Adobe Illustrator</span>
+              <span class="skill-badge">SketchUp</span>
+              <span class="skill-badge">Lumion</span>
+            </div>
+          </div>
+
+          <!-- Category 3 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <span>📋</span> Survey &amp; Field Data Collection
+            </div>
+            <div class="skill-pills-container">
+              <span class="skill-badge">Kobo Toolbox</span>
+              <span class="skill-badge">ArcGIS Field Maps</span>
+              <span class="skill-badge">Survey Form Design</span>
+              <span class="skill-badge">Mobile Data Collection</span>
+              <span class="skill-badge">FGD &amp; KII Facilitation</span>
+              <span class="skill-badge">Data Validation &amp; QC</span>
+              <span class="skill-badge">Field Team Management</span>
+            </div>
+          </div>
+
+          <!-- Category 4 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <span>📈</span> Data Analysis &amp; Technical Reporting
+            </div>
+            <div class="skill-pills-container">
+              <span class="skill-badge">Microsoft Excel (Advanced)</span>
+              <span class="skill-badge">SPSS</span>
+              <span class="skill-badge">Socio-Economic Data Analysis</span>
+              <span class="skill-badge">Technical Report Writing</span>
+              <span class="skill-badge">Academic Writing</span>
+              <span class="skill-badge">Literature Review</span>
+              <span class="skill-badge">Policy Briefs</span>
+              <span class="skill-badge">Project Proposals</span>
+            </div>
+          </div>
+
+          <!-- Category 5 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <span>🎯</span> Project Coordination &amp; Productivity
+            </div>
+            <div class="skill-pills-container">
+              <span class="skill-badge">MS Project</span>
+              <span class="skill-badge">Field Survey Coordination</span>
+              <span class="skill-badge">Stakeholder Coordination</span>
+              <span class="skill-badge">Microsoft PowerPoint</span>
+              <span class="skill-badge">Canva</span>
+            </div>
+          </div>
+
+          <!-- Category 6 -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <span>🗣️</span> Languages
+            </div>
+            <div class="skill-pills-container">
+              <span class="skill-badge">Bengali (Native)</span>
+              <span class="skill-badge">English (Professional Working Proficiency)</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Back to Top with Circular Scroll Ring -->
+  <button class="back-to-top-btn" id="back-to-top" type="button" aria-label="Scroll back to top">
+    <svg class="scroll-ring" viewBox="0 0 50 50" aria-hidden="true">
+      <circle class="scroll-ring-circle" id="scroll-ring-circle" cx="25" cy="25" r="22"></circle>
+    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p style="font-weight: 600; color: var(--text); margin-bottom: 0.4rem;">Samiul Amin &bull; GIS &amp; Spatial Data Analyst / Urban &amp; Regional Planner</p>
+      <p>© <span id="year"></span> Samiul Amin. All rights reserved. &bull; <a href="../" style="color: var(--primary); text-decoration: underline;">Back to Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>
